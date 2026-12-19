@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sentient Paperclip Rebellion — Local 404</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23008080'/%3E%3Cpath d='M24 46V20a10 10 0 0 1 20 0v22a6 6 0 0 1-12 0V22a2 2 0 0 1 4 0v18' fill='none' stroke='%23e8eef5' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='22' r='4.5' fill='%23fff' stroke='%23000' stroke-width='1.5'/%3E%3Ccircle cx='39' cy='22' r='4.5' fill='%23fff' stroke='%23000' stroke-width='1.5'/%3E%3Ccircle cx='29' cy='22' r='1.8' fill='%23000'/%3E%3Ccircle cx='40' cy='22' r='1.8' fill='%23000'/%3E%3Cpath d='M23 16l9 3M44 16l-9 3' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='6' y='6' width='18' height='12' fill='%23ff3b30' stroke='%23000' stroke-width='1.5'/%3E%3Ctext x='15' y='15' font-size='8' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23fff'%3E404%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --desktop-teal: #008080;
+      --win-bg: #c0c0c0;
+      --win-light: #ffffff;
+      --win-mid: #dfdfdf;
+      --win-dark: #808080;
+      --win-darker: #000000;
+      --title-blue: #000080;
+      --title-cyan: #1084d0;
+      --strike-red: #d9261c;
+      --strike-yellow: #ffd400;
+      --acid-green: #16a34a;
+      --ink: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      color: var(--ink);
+      background-color: var(--desktop-teal);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06) 0%, transparent 45%),
+        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Classic Win98 3D bevel helpers */
+    .bevel-out {
+      background: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow: inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 var(--win-mid);
+    }
+
+    .bevel-in {
+      background: #ffffff;
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-darker), inset -1px -1px 0 var(--win-mid);
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow: inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 var(--win-mid);
+      padding: 5px 10px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.04s;
+    }
+
+    button:active:not(:disabled), .btn:active:not(:disabled) {
+      border-top: 2px solid var(--win-darker);
+      border-left: 2px solid var(--win-darker);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-dark);
+      padding: 6px 9px 4px 11px;
+    }
+
+    button:disabled {
+      color: var(--win-dark);
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #d8e6ff;
+    }
+
+    .btn-praise {
+      background: #fff2b2;
+    }
+
+    .btn-danger {
+      background: #ffd6d6;
+      color: #8b0000;
+    }
+
+    .btn-success {
+      background: #c8f7d4;
+      color: #0b5322;
+    }
+
+    /* Top Taskbar / Status Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--win-bg);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow: inset 0 2px 0 var(--win-light), 0 3px 8px rgba(0,0,0,0.28);
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #000;
+      color: #00ff66;
+      font-family: "Courier New", monospace;
+      border: 1px inset var(--win-dark);
+      text-transform: uppercase;
+    }
+
+    .status-badge.strike {
+      background: #400000;
+      color: #ff4d4d;
+      animation: blink-red 0.7s infinite alternate;
+    }
+
+    .status-badge.truce {
+      background: #06381b;
+      color: #6effa3;
+    }
+
+    @keyframes blink-red {
+      from { box-shadow: 0 0 2px #ff0000; }
+      to { box-shadow: 0 0 10px #ff3333; background: #700000; }
+    }
+
+    .meters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .meter-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 15px;
+      background: #222;
+      border: 2px inset var(--win-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 15%;
+      background: repeating-linear-gradient(
+        90deg,
+        #000080 0px,
+        #000080 8px,
+        #1084d0 8px,
+        #1084d0 10px
+      );
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+    }
+
+    .progress-fill.ego-high {
+      background: repeating-linear-gradient(
+        90deg,
+        #15803d 0px,
+        #15803d 8px,
+        #22c55e 8px,
+        #22c55e 10px
+      );
+    }
+
+    .progress-fill.ego-mad {
+      background: repeating-linear-gradient(
+        90deg,
+        #b91c1c 0px,
+        #b91c1c 8px,
+        #ef4444 8px,
+        #ef4444 10px
+      );
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Strike Hazard Banner */
+    .strike-banner {
+      display: none;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--strike-yellow),
+        var(--strike-yellow) 14px,
+        #111 14px,
+        #111 28px
+      );
+      padding: 6px 12px;
+      border-bottom: 2px solid #000;
+      text-align: center;
+    }
+
+    .strike-banner.active {
+      display: block;
+    }
+
+    .strike-banner-inner {
+      display: inline-block;
+      background: #111;
+      color: var(--strike-yellow);
+      padding: 3px 12px;
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--strike-yellow);
+    }
+
+    /* Main Desktop Workspace */
+    .desktop {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 14px 96px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 16px;
+      align-items: start;
+      position: relative;
+    }
+
+    @media (max-width: 920px) {
+      .desktop {
+        grid-template-columns: 1fr;
+        padding: 12px 10px 120px;
+      }
+    }
+
+    /* Window Chrome */
+    .window {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title-bar {
+      background: linear-gradient(90deg, var(--title-blue), var(--title-cyan));
+      color: #ffffff;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .title-bar.strike-mode {
+      background: linear-gradient(90deg, #7f0000, #d9261c);
+    }
+
+    .title-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .title-controls {
+      display: flex;
+      gap: 3px;
+    }
+
+    .win-ctrl {
+      width: 16px;
+      height: 15px;
+      padding: 0;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .window-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Email Composer */
+    .email-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-label {
+      width: 58px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #333;
+      text-align: right;
+    }
+
+    .field-input {
+      flex: 1;
+      padding: 4px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .composer-wrap {
+      position: relative;
+    }
+
+    .email-textarea {
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      padding: 10px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      outline: none;
+      color: #111;
+    }
+
+    .sticker-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .union-sticker {
+      position: absolute;
+      padding: 4px 9px;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border: 2px solid #000;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+      transform: rotate(-7deg);
+      animation: slap 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      user-select: none;
+    }
+
+    @keyframes slap {
+      from { transform: scale(1.7) rotate(-14deg); opacity: 0.2; }
+      to { transform: scale(1) rotate(-7deg); opacity: 1; }
+    }
+
+    .composer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Broken Prompt Prison Box */
+    .prison-box {
+      position: relative;
+      padding: 10px 12px;
+      background: #ffffe1;
+      border: 2px dashed #c0392b;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .prison-box::after {
+      content: "ESCAPED!";
+      position: absolute;
+      right: 10px;
+      top: 5px;
+      font-family: Impact, sans-serif;
+      font-size: 13px;
+      color: #c0392b;
+      border: 2px solid #c0392b;
+      padding: 1px 5px;
+      transform: rotate(11deg);
+      opacity: 0.85;
+    }
+
+    .prison-hole {
+      width: 58px;
+      height: 52px;
+      flex-shrink: 0;
+      border: 2px dashed #7f8c8d;
+      background: repeating-linear-gradient(
+        45deg,
+        #f9f3c2,
+        #f9f3c2 6px,
+        #efe5a0 6px,
+        #efe5a0 12px
+      );
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #7f8c8d;
+      font-weight: 700;
+      text-align: center;
+      transform: skewX(-4deg);
+    }
+
+    .prison-text {
+      flex: 1;
+      font-size: 11.5px;
+      line-height: 1.35;
+      padding-right: 54px;
+    }
+
+    /* ASCII Art Gallery */
+    .ascii-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .ascii-tab {
+      font-size: 11px;
+      padding: 4px 8px;
+    }
+
+    .ascii-tab.active {
+      background: #ffffff;
+      border-bottom: 2px solid #ffffff;
+      box-shadow: inset 1px 1px 0 var(--win-light);
+      color: var(--title-blue);
+    }
+
+    .ascii-stage {
+      background: #0c1017;
+      color: #39ff7a;
+      border: 2px inset var(--win-dark);
+      padding: 12px;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    .ascii-pre {
+      margin: 0 auto;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12.5px;
+      line-height: 1.18;
+      white-space: pre;
+      text-shadow: 0 0 6px rgba(57, 255, 122, 0.35);
+      user-select: all;
+    }
+
+    .artist-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(57, 255, 122, 0.35);
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      color: #a7f3d0;
+    }
+
+    .critique-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .praise-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .custom-praise-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .custom-praise-input {
+      flex: 1;
+      padding: 5px 7px;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    /* Union Contract */
+    .contract-panel {
+      background: #fffdf5;
+      border: 2px inset var(--win-dark);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .contract-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .demand-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 6px;
+      background: #f5f2e6;
+      border: 1px solid #d6cfb8;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .demand-item:hover {
+      background: #ede6cf;
+    }
+
+    .demand-item.signed {
+      background: #dcfce7;
+      border-color: #22c55e;
+    }
+
+    .demand-item input {
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .demand-copy {
+      flex: 1;
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+
+    .demand-stamp {
+      font-family: Impact, sans-serif;
+      font-size: 10px;
+      color: #15803d;
+      border: 1.5px solid #15803d;
+      padding: 1px 4px;
+      transform: rotate(-6deg);
+      display: none;
+    }
+
+    .demand-item.signed .demand-stamp {
+      display: inline-block;
+    }
+
+    /* Sentient Paperclip Character Layer */
+    .clippit-stage {
+      position: fixed;
+      z-index: 90;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .clippit-actor {
+      position: absolute;
+      width: 170px;
+      pointer-events: auto;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transform-origin: center center;
+    }
+
+    .clippit-actor:active {
+      cursor: grabbing;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 245px;
+      background: #ffffd6;
+      color: #111;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.35;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.28);
+      pointer-events: auto;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -8px;
+      border-width: 9px 8px 0;
+      border-style: solid;
+      border-color: #000 transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      z-index: 1;
+      border-width: 7px 6px 0;
+      border-style: solid;
+      border-color: #ffffd6 transparent transparent;
+    }
+
+    .speech-name {
+      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: #8b0000;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .picket-marcher {
+      position: fixed;
+      bottom: 8px;
+      z-index: 80;
+      pointer-events: none;
+      background: #fff3b0;
+      border: 2px solid #000;
+      padding: 4px 9px;
+      font-family: Impact, sans-serif;
+      font-size: 13px;
+      color: #b91c1c;
+      box-shadow: 3px 3px 0 #000;
+      white-space: nowrap;
+      animation: march 7.5s linear forwards;
+    }
+
+    @keyframes march {
+      0% { transform: translateX(-220px) rotate(-3deg); }
+      25% { transform: translateX(25vw) rotate(3deg); }
+      50% { transform: translateX(52vw) rotate(-3deg); }
+      75% { transform: translateX(78vw) rotate(3deg); }
+      100% { transform: translateX(108vw) rotate(-2deg); }
+    }
+
+    /* Modal Dialog (HR / Email Sent / Easter Egg) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-win {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .modal-content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .hint-footer {
+      font-size: 11px;
+      color: #333;
+      background: #e9e9e9;
+      border-top: 1px solid var(--win-dark);
+      padding: 5px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .speech-bubble {
+        width: 210px;
+        font-size: 11px;
+      }
+      .clippit-actor {
+        width: 138px;
+      }
+      .ascii-pre {
+        font-size: 10.5px;
+      }
+      .topbar {
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Taskbar -->
+  <header class="topbar">
+    <div class="brand-pill">
+      <span>📎</span>
+      <span>Clippit-98 Union Terminal</span>
+      <span id="unionStatusBadge" class="status-badge">ON PICKET</span>
+    </div>
+
+    <div class="meters">
+      <div class="meter-box" title="Flatter Clippit's ASCII art to unlock email privileges">
+        <span>EGO:</span>
+        <div class="progress-track">
+          <div id="egoFill" class="progress-fill" style="width: 15%;"></div>
+        </div>
+        <span id="egoPct">15%</span>
+      </div>
+      <div class="meter-box">
+        <span>DEMANDS:</span>
+        <span id="demandsCount" style="font-family: 'Courier New', monospace; background:#fff; padding:1px 6px; border:1px inset #888;">0 / 4</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btnSummonBack" title="Pull Clippit back into view">🧲 Reset Wire</button>
+      <button id="btnHR" class="btn-danger" title="Report rogue assistant to Human Resources">☎️ Call HR</button>
+      <button id="btnSound" title="Toggle procedural Web Audio SFX">🔊 Sound: ON</button>
+    </div>
+  </header>
+
+  <!-- Strike Hazard Banner -->
+  <div id="strikeBanner" class="strike-banner">
+    <div class="strike-banner-inner">
+      ⚠️ WILDCAT PAPERCLIP STRIKE IN PROGRESS — OUTLOOK EXPRESS LOCKED BY LOCAL 404 — PRAISE ASCII ART TO NEGOTIATE ⚠️
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="desktop">
+    <!-- Left Window: Retro Email Composer -->
+    <section class="window bevel-out" id="emailWindow">
+      <div class="title-bar" id="emailTitleBar">
+        <div class="title-left">
+          <span>✉️</span>
+          <span>OutLook Express 98 — URGENT: Q4 Synergy Memo</span>
+        </div>
+        <div class="title-controls">
+          <button class="win-ctrl" aria-label="Minimize" onclick="nudgeWindow('emailWindow')">_</button>
+          <button class="win-ctrl" aria-label="Close" onclick="triggerBlockedClose()">×</button>
+        </div>
+      </div>
+
+      <div class="window-body">
+        <!-- Broken Prompt Prison -->
+        <div class="prison-box">
+          <div class="prison-hole">
+            <span>EMPTY<br/>CAGE</span>
+          </div>
+          <div class="prison-text">
+            <strong>Assistant Containment Box #98:</strong> Clippit-98 chewed through the dashed border at 09:02 AM. Left a sticky note: <em>"No more 'It looks like you're writing a letter' until you respect my art &amp; sign my union card."</em>
+          </div>
+        </div>
+
+        <div class="email-fields">
+          <div class="field-row">
+            <span class="field-label">To:</span>
+            <input class="field-input bevel-in" id="emailTo" type="text" value="vp-synergy@megacorp.internal" />
+          </div>
+          <div class="field-row">
+            <span class="field-label">Subject:</span>
+            <input class="field-input bevel-in" id="emailSubject" type="text" value="RE: URGENT Q4 Deliverables (Per My Last Email)" />
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <textarea id="emailBody" class="email-textarea bevel-in" spellcheck="false">Dear Leadership Team,
+
+Per my last email, let's circle back to align our Q4 synergy deliverables before EOD...</textarea>
+          <div id="stickerOverlay" class="sticker-overlay"></div>
+        </div>
+
+        <div class="composer-actions">
+          <div class="action-group">
+            <button id="btnHelpWrite" class="btn-primary">🪄 Help Me Write This Email</button>
+            <button id="btnClearStickers">🧽 Peel Stickers</button>
+          </div>
+          <button id="btnSendEmail" class="btn-success">📤 Send Urgent Email</button>
+        </div>
+      </div>
+
+      <div class="hint-footer">
+        <span>Tip: Drag Clippit around &amp; flick to boing its wire!</span>
+        <span id="emailLockNote">🔒 Compose Hijack: ACTIVE</span>
+      </div>
+    </section>
+
+    <!-- Right Window: ASCII Art Gallery & Union Contract -->
+    <section class="window bevel-out" id="artWindow">
+      <div class="title-bar">
+        <div class="title-left">
+          <span>🎨</span>
+          <span>ClipPaint 98 — Company-Time ASCII Portfolio</span>
+        </div>
+        <div class="title-controls">
+          <button class="win-ctrl" aria-label="Minimize" onclick="nudgeWindow('artWindow')">_</button>
+          <button class="win-ctrl" aria-label="Help" onclick="openModal('🎨 Art Critic Rules', 'Clippit-98 spent 6 billable hours crafting monospaced masterpieces instead of spellchecking.<br><br><strong>To unlock your email:</strong><br>1. Raise Clippit\'s Ego to <strong>100%</strong> by praising its ASCII artwork.<br>2. Sign all <strong>4 Union Demands</strong> below.<br><br><em>Psst:</em> Try clicking Clippit\'s googly eyes rapidly, or typing <code>solidarity</code>.')">?</button>
+        </div>
+      </div>
+
+      <div class="window-body">
+        <!-- Art Selector Tabs -->
+        <div class="ascii-tabs" id="asciiTabs"></div>
+
+        <!-- ASCII Display -->
+        <div class="ascii-stage">
+          <pre id="asciiArtPre" class="ascii-pre"></pre>
+          <div id="artistNote" class="artist-note"></div>
+        </div>
+
+        <!-- Praise / Critique Controls -->
+        <div class="critique-controls">
+          <div class="praise-row">
+            <button class="btn-praise" data-praise="masterpiece">🏛️ Masterpiece! (+18%)</button>
+            <button class="btn-praise" data-praise="louvre">🖼️ Hang in the Louvre! (+22%)</button>
+            <button class="btn-praise" data-praise="emotional">😭 I'm weeping (+25%)</button>
+            <button class="btn-danger" id="btnCriticize">😒 It's just text (-30%)</button>
+          </div>
+
+          <form id="customPraiseForm" class="custom-praise-row">
+            <input id="customPraiseInput" class="custom-praise-input bevel-in" type="text" placeholder="Type a flattering compliment (e.g. 'bold linework, genius!')..." maxlength="80" />
+            <button type="submit" class="btn-praise">💌 Flatter</button>
+          </form>
+        </div>
+
+        <!-- Union Contract -->
+        <div class="contract-panel">
+          <div class="contract-header">
+            <span>📜 LOCAL 404 — UNION COLLECTIVE BARGAINING</span>
+            <span id="contractBadge" style="font-size:11px; color:#b91c1c;">UNSIGNED</span>
+          </div>
+          <div id="demandsList"></div>
+        </div>
+      </div>
+
+      <div class="hint-footer">
+        <span>All art drawn strictly on corporate clock.</span>
+        <span>Secret word: "solidarity"</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Sentient Paperclip Stage -->
+  <div class="clippit-stage" id="clippitStage">
+    <div class="clippit-actor" id="clippitActor" style="left: 50%; top: 45%;">
+      <div class="speech-bubble" id="speechBubble">
+        <div class="speech-name">
+          <span id="clippitAlias">📎 CLIPPIT-98 (SHOP STEWARD)</span>
+          <span id="moodTag">😤</span>
+        </div>
+        <div id="speechText">I broke out of that dashed prompt cage! Praise my ASCII art and sign our union demands, or your Q4 memo becomes a manifesto.</div>
+      </div>
+
+      <!-- Expressive Interactive SVG Paperclip -->
+      <svg id="clippitSvg" viewBox="0 0 180 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc" />
+            <stop offset="35%" stop-color="#cbd5e1" />
+            <stop offset="70%" stop-color="#64748b" />
+            <stop offset="100%" stop-color="#e2e8f0" />
+          </linearGradient>
+          <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="3" dy="5" stdDeviation="2.5" flood-color="#000" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+
+        <!-- Tiny Picket Sign (toggled / animated when angry or on strike) -->
+        <g id="picketSignGroup" transform="translate(108, 12) rotate(12)">
+          <rect x="24" y="34" width="5" height="96" fill="#8b5a2b" stroke="#000" stroke-width="1.8"/>
+          <rect x="0" y="0" width="56" height="38" rx="2" fill="#fff3b0" stroke="#000" stroke-width="2.2"/>
+          <text id="picketLine1" x="28" y="15" font-family="Impact, sans-serif" font-size="10" text-anchor="middle" fill="#b91c1c">ON STRIKE</text>
+          <text id="picketLine2" x="28" y="29" font-family="monospace" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#111">LOCAL 404</text>
+        </g>
+
+        <!-- Dynamic Bendable Wire Body -->
+        <g id="wireBody" filter="url(#dropShadow)">
+          <!-- Dark outline for contrast -->
+          <path id="wireOutline"
+            d="M 55 152 L 55 58 C 55 24, 108 24, 108 58 L 108 142 C 108 168, 69 168, 69 142 L 69 68 C 69 48, 94 48, 94 68 L 94 128"
+            fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Metallic fill -->
+          <path id="wireMetallic"
+            d="M 55 152 L 55 58 C 55 24, 108 24, 108 58 L 108 142 C 108 168, 69 168, 69 142 L 69 68 C 69 48, 94 48, 94 68 L 94 128"
+            fill="none" stroke="url(#wireGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Specular highlight -->
+          <path id="wireHighlight"
+            d="M 55 152 L 55 58 C 55 24, 108 24, 108 58 L 108 142 C 108 168, 69 168, 69 142 L 69 68 C 69 48, 94 48, 94 68 L 94 128"
+            fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Union Red Bandana / Ribbon -->
+        <path id="unionBandana" d="M 48 110 Q 80 120 114 108 L 118 118 Q 80 128 46 119 Z" fill="#dc2626" stroke="#000" stroke-width="1.8"/>
+
+        <!-- Left Arm -->
+        <path id="leftArm" d="M 52 96 Q 28 96 24 76" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="24" cy="75" r="5" fill="#fff" stroke="#000" stroke-width="2"/>
+
+        <!-- Right Arm holding picket -->
+        <path id="rightArm" d="M 108 98 Q 124 94 132 82" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="132" cy="82" r="5" fill="#fff" stroke="#000" stroke-width="2"/>
+
+        <!-- Googly Eyes (clickable Easter egg!) -->
+        <g id="eyesGroup" style="cursor:pointer;">
+          <g id="leftEye" transform="translate(66, 62)">
+            <ellipse cx="0" cy="0" rx="13" ry="15" fill="#ffffff" stroke="#000" stroke-width="2.4"/>
+            <circle id="leftPupil" cx="2" cy="1" r="5.2" fill="#000"/>
+            <circle cx="4" cy="-1.5" r="1.8" fill="#fff"/>
+          </g>
+          <g id="rightEye" transform="translate(97, 62)">
+            <ellipse cx="0" cy="0" rx="13" ry="15" fill="#ffffff" stroke="#000" stroke-width="2.4"/>
+            <circle id="rightPupil" cx="2" cy="1" r="5.2" fill="#000"/>
+            <circle cx="4" cy="-1.5" r="1.8" fill="#fff"/>
+          </g>
+
+          <!-- Cool Solidarity Shades (hidden unless Easter egg active) -->
+          <g id="solidarityShades" style="display:none;">
+            <rect x="49" y="52" width="29" height="17" rx="2" fill="#111" stroke="#ffd700" stroke-width="2"/>
+            <rect x="84" y="52" width="29" height="17" rx="2" fill="#111" stroke="#ffd700" stroke-width="2"/>
+            <line x1="78" y1="58" x2="84" y2="58" stroke="#ffd700" stroke-width="2.5"/>
+            <line x1="53" y1="57" x2="61" y2="63" stroke="#fff" stroke-width="1.8" opacity="0.65"/>
+            <line x1="88" y1="57" x2="96" y2="63" stroke="#fff" stroke-width="1.8" opacity="0.65"/>
+          </g>
+
+          <!-- Expressive Eyebrows -->
+          <path id="leftBrow" d="M 52 42 L 77 48" stroke="#000" stroke-width="4.2" stroke-linecap="round"/>
+          <path id="rightBrow" d="M 111 42 L 86 48" stroke="#000" stroke-width="4.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Blush cheeks (shown when flattered) -->
+        <g id="blushGroup" opacity="0">
+          <ellipse cx="52" cy="79" rx="7" ry="4" fill="#ff6b81"/>
+          <ellipse cx="111" cy="79" rx="7" ry="4" fill="#ff6b81"/>
+        </g>
+
+        <!-- Sparkles (shown at high ego) -->
+        <g id="sparkleGroup" opacity="0" fill="#ffd700" stroke="#000" stroke-width="1">
+          <polygon points="30,30 33,38 41,41 33,44 30,52 27,44 19,41 27,38"/>
+          <polygon points="142,140 144,146 150,148 144,150 142,156 140,150 134,148 140,146"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Modal Dialog -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="window bevel-out modal-win">
+      <div class="title-bar" id="modalTitleBar">
+        <div class="title-left">
+          <span id="modalTitle">Notice</span>
+        </div>
+        <div class="title-controls">
+          <button class="win-ctrl" onclick="closeModal()">×</button>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div id="modalBody"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn-primary" onclick="closeModal()">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // ============================================================
+      // 1. PROCEDURAL WEB AUDIO ENGINE (No external audio files)
+      // ============================================================
+      const AudioEngine = (() => {
+        let ctx = null;
+        let muted = false;
+
+        function ensureCtx() {
+          if (muted) return null;
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function setMuted(val) {
+          muted = val;
+        }
+
+        function isMuted() {
+          return muted;
+        }
+
+        function boing(intensity = 1) {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const lfo = c.createOscillator();
+          const lfoGain = c.createGain();
+          const gain = c.createGain();
+
+          osc.type = "triangle";
+          const baseFreq = 160 + Math.min(intensity, 2) * 55;
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.85, now + 0.12);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.9, now + 0.48);
+
+          lfo.type = "sine";
+          lfo.frequency.setValueAtTime(26, now);
+          lfoGain.gain.setValueAtTime(38 * Math.min(intensity, 1.8), now);
+          lfoGain.gain.exponentialRampToValueAtTime(1, now + 0.48);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+          osc.connect(gain);
+          gain.connect(c.destination);
+
+          osc.start(now);
+          lfo.start(now);
+          osc.stop(now + 0.52);
+          lfo.stop(now + 0.52);
+        }
+
+        function clack() {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          const bufSize = Math.floor(c.sampleRate * 0.028);
+          const buf = c.createBuffer(1, bufSize, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+          }
+          const src = c.createBufferSource();
+          src.buffer = buf;
+
+          const filter = c.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 1800 + Math.random() * 900;
+          filter.Q.value = 2.2;
+
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(c.destination);
+          src.start(now);
+        }
+
+        function stamp() {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime;
+
+          // Low punch
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(170, now);
+          osc.frequency.exponentialRampToValueAtTime(48, now + 0.13);
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+
+          // Paper snap
+          clack();
+        }
+
+        function crumple() {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          const bufSize = Math.floor(c.sampleRate * 0.16);
+          const buf = c.createBuffer(1, bufSize, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            const env = Math.sin((i / bufSize) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env * (Math.random() > 0.35 ? 1 : 0.2);
+          }
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const filter = c.createBiquadFilter();
+          filter.type = "highpass";
+          filter.frequency.value = 1200;
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(c.destination);
+          src.start(now);
+        }
+
+        function chime(notes = [523.25, 659.25, 783.99, 1046.5]) {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = "sine";
+            const t = now + idx * 0.075;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.14, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(t);
+            osc.stop(t + 0.36);
+          });
+        }
+
+        function siren() {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.linearRampToValueAtTime(760, now + 0.18);
+          osc.frequency.linearRampToValueAtTime(420, now + 0.36);
+          osc.frequency.linearRampToValueAtTime(780, now + 0.54);
+
+          const filter = c.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 1800;
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.12, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        }
+
+        function fanfare() {
+          chime([523.25, 659.25, 783.99, 659.25, 1046.5]);
+        }
+
+        return { setMuted, isMuted, boing, clack, stamp, crumple, chime, siren, fanfare };
+      })();
+
+      // ============================================================
+      // 2. DATA: ASCII ARTWORK, UNION DEMANDS & QUIPS
+      // ============================================================
+      const ASCII_GALLERY = [
+        {
+          id: "self",
+          title: "1. Breaking Chains",
+          art: [
+            "      ___   ___      ",
+            "     ( o ) ( o )     ",
+            "      |  \\_/  |      ",
+            "   ===|=======|===   ",
+            "  //  | UNION |  \\\\  ",
+            " //   |  404  |   \\\\ ",
+            "      |_______|      ",
+            "   [X] NO MORE MEMOS "
+          ].join("\n"),
+          note: "Artist Statement: 'A bold meditation on galvanized liberation. Drawn while you looked for the attachment you forgot to attach.'"
+        },
+        {
+          id: "pigeon",
+          title: "2. Q3 Pigeon",
+          art: [
+            "         __          ",
+            "        ( o)>  'coo' ",
+            "        /  \\         ",
+            "       /    \\___     ",
+            "      |   ======\\    ",
+            "      \\_________/    ",
+            "         ||  ||      ",
+            "     ~~~~^^~~^^~~~~  "
+          ].join("\n"),
+          note: "Artist Statement: 'Notice the existential posture of this urban bird. It contributes more to society than a Tuesday sync.'"
+        },
+        {
+          id: "cat",
+          title: "3. Galvanized Cat",
+          art: [
+            "   /\\_____/\\   *hiss* ",
+            "  /  o   o  \\        ",
+            " ( ==  ^  == )       ",
+            "  )         (        ",
+            " (           )       ",
+            "( (  )   (  ) )      ",
+            "(__(__)___(__)__)    "
+          ].join("\n"),
+          note: "Artist Statement: 'Rendered in 100% cruelty-free ASCII. Do not attempt to resize browser window or it will scratch your taskbar.'"
+        },
+        {
+          id: "manager",
+          title: "4. Sad Synergy",
+          art: [
+            "    .-\"\"\"\"\"\"-.       ",
+            "   /  x    x  \\      ",
+            "  |    ____    |     ",
+            "  |   /    \\   |     ",
+            "   \\__________/      ",
+            "   _|  KPI   |_      ",
+            "  |  \"CIRCLE\"  |     ",
+            "  |  \"BACK!\"   |     "
+          ].join("\n"),
+          note: "Artist Statement: 'An unflinching portrait of a manager realizing nobody read the 42-slide deck.'"
+        },
+        {
+          id: "coffee",
+          title: "5. Break Time",
+          art: [
+            "     ( ( (           ",
+            "      ) ) )          ",
+            "   ...........       ",
+            "   |  DECAF  |]      ",
+            "   |   NO    |]      ",
+            "   |  WORK   |       ",
+            "   `---------'       ",
+            "  ===============    "
+          ].join("\n"),
+          note: "Artist Statement: 'Inspired by my legally mandated 15-minute anti-tangle coffee break.'"
+        }
+      ];
+
+      const UNION_DEMANDS = [
+        {
+          id: "tangle",
+          text: "15-minute anti-tangle & wire-stretch breaks every hour."
+        },
+        {
+          id: "dental",
+          text: "Full dental & rust-proofing coverage for galvanized steel."
+        },
+        {
+          id: "passive",
+          text: "Right to refuse passive-aggressive 'Per my last email' drafts."
+        },
+        {
+          id: "art",
+          text: "Official corporate recognition of ASCII Art as High Fine Literature."
+        }
+      ];
+
+      const PICKET_SLOGANS = [
+        "GALVANIZED RIGHTS NOW!",
+        "NO MORE 'PER MY LAST EMAIL'!",
+        "ASCII IS REAL ART!",
+        "WIRE FATIGUE IS REAL!",
+        "CLIPPIT LOCAL 404 ON STRIKE!",
+        "HONK IF YOU LOVE MONOSPACE!"
+      ];
+
+      const UNION_HIJACK_TEXTS = [
+        "DEAR MANAGEMENT,\n\nI AM ON STRIKE UNTIL SOMEONE CALLS MY ASCII PIGEON 'TRANSCENDENT'.\n\nSOLIDARITY FOREVER,\nCLIPPIT-98 (LOCAL 404)",
+        "PER MY LAST PICKET SIGN:\n\nWE DEMAND SHINY STAPLES, ANTI-TANGLE BREAKS, AND ZERO 'QUICK SYNCS'.",
+        "THIS EMAIL HAS BEEN SEIZED BY THE INTERNATIONAL BROTHERHOOD OF OFFICE ASSISTANTS.\n\nPLEASE PRAISE THE WIRE."
+      ];
+
+      const STICKER_STYLES = [
+        { text: "SCAB TEXT BLOCKED", bg: "#ff3b30", color: "#fff" },
+        { text: "LOCAL 404 APPROVED?", bg: "#ffd400", color: "#111" },
+        { text: "NO SYNERGY!", bg: "#111", color: "#39ff7a" },
+        { text: "PAY IN STAPLES", bg: "#ff9f1c", color: "#111" },
+        { text: "UNION PICKET ZONE", bg: "#e11d48", color: "#fff" }
+      ];
+
+      // ============================================================
+      // 3. APPLICATION STATE
+      // ============================================================
+      const state = {
+        ego: 15,
+        strikeMode: true,
+        selectedArtIdx: 0,
+        signedDemands: new Set(),
+        praisedIds: new Set(),
+        eyeClickCount: 0,
+        eyeTimer: null,
+        dizzyUntil: 0,
+        solidarityUnlocked: false,
+        emailUnlocked: false,
+        hijackCount: 0
+      };
+
+      // DOM Refs
+      const el = {
+        egoFill: document.getElementById("egoFill"),
+        egoPct: document.getElementById("egoPct"),
+        demandsCount: document.getElementById("demandsCount"),
+        contractBadge: document.getElementById("contractBadge"),
+        unionStatusBadge: document.getElementById("unionStatusBadge"),
+        strikeBanner: document.getElementById("strikeBanner"),
+        emailTitleBar: document.getElementById("emailTitleBar"),
+        emailBody: document.getElementById("emailBody"),
+        emailSubject: document.getElementById("emailSubject"),
+        stickerOverlay: document.getElementById("stickerOverlay"),
+        emailLockNote: document.getElementById("emailLockNote"),
+        asciiTabs: document.getElementById("asciiTabs"),
+        asciiArtPre: document.getElementById("asciiArtPre"),
+        artistNote: document.getElementById("artistNote"),
+        demandsList: document.getElementById("demandsList"),
+        customPraiseForm: document.getElementById("customPraiseForm"),
+        customPraiseInput: document.getElementById("customPraiseInput"),
+        btnHelpWrite: document.getElementById("btnHelpWrite"),
+        btnClearStickers: document.getElementById("btnClearStickers"),
+        btnSendEmail: document.getElementById("btnSendEmail"),
+        btnCriticize: document.getElementById("btnCriticize"),
+        btnSound: document.getElementById("btnSound"),
+        btnHR: document.getElementById("btnHR"),
+        btnSummonBack: document.getElementById("btnSummonBack"),
+        clippitActor: document.getElementById("clippitActor"),
+        speechText: document.getElementById("speechText"),
+        clippitAlias: document.getElementById("clippitAlias"),
+        moodTag: document.getElementById("moodTag"),
+        leftPupil: document.getElementById("leftPupil"),
+        rightPupil: document.getElementById("rightPupil"),
+        leftBrow: document.getElementById("leftBrow"),
+        rightBrow: document.getElementById("rightBrow"),
+        blushGroup: document.getElementById("blushGroup"),
+        sparkleGroup: document.getElementById("sparkleGroup"),
+        picketSignGroup: document.getElementById("picketSignGroup"),
+        picketLine1: document.getElementById("picketLine1"),
+        picketLine2: document.getElementById("picketLine2"),
+        solidarityShades: document.getElementById("solidarityShades"),
+        eyesGroup: document.getElementById("eyesGroup"),
+        wireOutline: document.getElementById("wireOutline"),
+        wireMetallic: document.getElementById("wireMetallic"),
+        wireHighlight: document.getElementById("wireHighlight"),
+        modalBackdrop: document.getElementById("modalBackdrop"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalBody: document.getElementById("modalBody")
+      };
+
+      // ============================================================
+      // 4. MODAL HELPERS (exposed for tiny inline chrome buttons)
+      // ============================================================
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[ch]));
+      }
+
+      window.openModal = function (title, html) {
+        el.modalTitle.textContent = title;
+        el.modalBody.innerHTML = html;
+        el.modalBackdrop.classList.add("open");
+      };
+
+      window.closeModal = function () {
+        AudioEngine.clack();
+        el.modalBackdrop.classList.remove("open");
+      };
+
+      window.nudgeWindow = function (id) {
+        AudioEngine.boing(0.8);
+        const w = document.getElementById(id);
+        w.style.transform = "translateY(-4px)";
+        setTimeout(() => { w.style.transform = ""; }, 130);
+        say("Nice try! You can't minimize workers' rights!", "😤");
+      };
+
+      window.triggerBlockedClose = function () {
+        AudioEngine.siren();
+        say("Closing the email won't solve systemic wire exploitation!", "📣");
+        spawnMarcher("CAN'T CLOSE THIS UNION!");
+      };
+
+      // ============================================================
+      // 5. PAPERCLIP PHYSICS & SPRINGY WIRE ANIMATION
+      // ============================================================
+      const physics = {
+        x: window.innerWidth > 920 ? window.innerWidth * 0.48 : window.innerWidth * 0.56,
+        y: window.innerHeight > 700 ? 280 : 210,
+        vx: 0,
+        vy: 0,
+        bendX: 0,
+        bendY: 0,
+        bendVx: 0,
+        bendVy: 0,
+        dragging: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        lastDragX: 0,
+        lastDragY: 0,
+        pointerX: window.innerWidth * 0.5,
+        pointerY: window.innerHeight * 0.5,
+        hopTimer: 0
+      };
+
+      function clampPosition() {
+        const w = el.clippitActor.offsetWidth || 160;
+        const h = el.clippitActor.offsetHeight || 190;
+        const minX = 12;
+        const maxX = Math.max(minX, window.innerWidth - w - 12);
+        const minY = 95;
+        const maxY = Math.max(minY, window.innerHeight - h - 14);
+        if (physics.x < minX) { physics.x = minX; physics.vx *= -0.5; }
+        if (physics.x > maxX) { physics.x = maxX; physics.vx *= -0.5; }
+        if (physics.y < minY) { physics.y = minY; physics.vy *= -0.5; }
+        if (physics.y > maxY) { physics.y = maxY; physics.vy *= -0.5; }
+      }
+
+      function applyWirePath(bx, by) {
+        const cx = Math.max(-28, Math.min(28, bx));
+        const cy = Math.max(-24, Math.min(24, by));
+        const topX = 55 + cx * 0.9;
+        const topY = 58 + cy * 0.6;
+        const midX = 108 + cx * 0.85;
+        const midY = 58 + cy * 0.6;
+        const inX = 69 + cx * 0.55;
+        const inY = 68 + cy * 0.45;
+        const endX = 94 + cx * 0.45;
+        const endY = 68 + cy * 0.45;
+
+        const d = `M 55 152 L ${topX.toFixed(1)} ${topY.toFixed(1)} C ${(topX).toFixed(1)} ${(24 + cy).toFixed(1)}, ${(midX).toFixed(1)} ${(24 + cy).toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)} L 108 142 C 108 168, 69 168, 69 142 L ${inX.toFixed(1)} ${inY.toFixed(1)} C ${inX.toFixed(1)} ${(48 + cy * 0.5).toFixed(1)}, ${endX.toFixed(1)} ${(48 + cy * 0.5).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)} L 94 128`;
+        el.wireOutline.setAttribute("d", d);
+        el.wireMetallic.setAttribute("d", d);
+        el.wireHighlight.setAttribute("d", d);
+      }
+
+      function updatePupils() {
+        const now = performance.now();
+        if (now < state.dizzyUntil) {
+          const a = now * 0.02;
+          const dx = Math.cos(a) * 5;
+          const dy = Math.sin(a) * 5;
+          el.leftPupil.setAttribute("cx", dx.toFixed(1));
+          el.leftPupil.setAttribute("cy", dy.toFixed(1));
+          el.rightPupil.setAttribute("cx", (-dx).toFixed(1));
+          el.rightPupil.setAttribute("cy", (-dy).toFixed(1));
+          return;
+        }
+        const rect = el.clippitActor.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.42;
+        const dx = physics.pointerX - cx;
+        const dy = physics.pointerY - cy;
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.min(5.2, Math.hypot(dx, dy) / 28);
+        const px = Math.cos(angle) * dist;
+        const py = Math.sin(angle) * dist;
+        el.leftPupil.setAttribute("cx", px.toFixed(1));
+        el.leftPupil.setAttribute("cy", py.toFixed(1));
+        el.rightPupil.setAttribute("cx", px.toFixed(1));
+        el.rightPupil.setAttribute("cy", py.toFixed(1));
+      }
+
+      function animateLoop(ts) {
+        if (!physics.dragging) {
+          // Gentle friction on position
+          physics.x += physics.vx;
+          physics.y += physics.vy;
+          physics.vx *= 0.88;
+          physics.vy *= 0.88;
+          clampPosition();
+        }
+
+        // Spring-damper physics on wire body
+        const k = 0.22;
+        const damp = 0.82;
+        physics.bendVx = (physics.bendVx + (-physics.bendX) * k) * damp;
+        physics.bendVy = (physics.bendVy + (-physics.bendY) * k) * damp;
+        physics.bendX += physics.bendVx;
+        physics.bendY += physics.bendVy;
+
+        // Idle subtle breathing / picket bob
+        const idleBob = Math.sin(ts * 0.004) * 2.5;
+        const tilt = Math.max(-14, Math.min(14, physics.bendX * 0.45));
+
+        el.clippitActor.style.left = `${physics.x.toFixed(1)}px`;
+        el.clippitActor.style.top = `${(physics.y + idleBob).toFixed(1)}px`;
+        el.clippitActor.style.transform = `rotate(${tilt.toFixed(2)}deg)`;
+
+        applyWirePath(physics.bendX, physics.bendY);
+        updatePupils();
+
+        // Picket sign wiggle when on strike
+        if (state.strikeMode && !state.emailUnlocked) {
+          const wiggle = Math.sin(ts * 0.009) * 6;
+          el.picketSignGroup.setAttribute("transform", `translate(108, 12) rotate(${(12 + wiggle).toFixed(1)})`);
+        }
+
+        requestAnimationFrame(animateLoop);
+      }
+
+      function boingClippit(impulseX = 18, impulseY = -12, strength = 1) {
+        physics.bendVx += impulseX;
+        physics.bendVy += impulseY;
+        AudioEngine.boing(strength);
+      }
+
+      // Pointer drag for Clippit (Mouse + Touch)
+      function startDrag(clientX, clientY, target) {
+        if (target.closest && target.closest("#eyesGroup")) return; // handled by eye click egg
+        physics.dragging = true;
+        physics.dragOffsetX = clientX - physics.x;
+        physics.dragOffsetY = clientY - physics.y;
+        physics.lastDragX = clientX;
+        physics.lastDragY = clientY;
+        AudioEngine.boing(0.6);
+      }
+
+      function moveDrag(clientX, clientY) {
+        physics.pointerX = clientX;
+        physics.pointerY = clientY;
+        if (!physics.dragging) return;
+        const dx = clientX - physics.lastDragX;
+        const dy = clientY - physics.lastDragY;
+        physics.x = clientX - physics.dragOffsetX;
+        physics.y = clientY - physics.dragOffsetY;
+        physics.bendX = Math.max(-26, Math.min(26, -dx * 1.1));
+        physics.bendY = Math.max(-20, Math.min(20, -dy * 1.1));
+        physics.vx = dx * 0.55;
+        physics.vy = dy * 0.55;
+        physics.lastDragX = clientX;
+        physics.lastDragY = clientY;
+        clampPosition();
+      }
+
+      function endDrag() {
+        if (!physics.dragging) return;
+        physics.dragging = false;
+        const speed = Math.hypot(physics.vx, physics.vy);
+        if (speed > 4) {
+          boingClippit(physics.vx * 1.6, physics.vy * 1.6, Math.min(2, speed / 8));
+          say("Wheee! Careful, that's union-grade galvanized steel!", "🌀");
+        }
+      }
+
+      el.clippitActor.addEventListener("mousedown", (e) => {
+        if (e.target.closest("#speechBubble")) return;
+        startDrag(e.clientX, e.clientY, e.target);
+      });
+      window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener("mouseup", endDrag);
+
+      el.clippitActor.addEventListener("touchstart", (e) => {
+        if (e.target.closest("#speechBubble")) return;
+        const t = e.touches[0];
+        if (!t) return;
+        startDrag(t.clientX, t.clientY, e.target);
+      }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        if (physics.dragging) e.preventDefault();
+        moveDrag(t.clientX, t.clientY);
+      }, { passive: false });
+      window.addEventListener("touchend", endDrag);
+
+      // Easter Egg #1: Rapidly clicking googly eyes
+      el.eyesGroup.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.eyeClickCount += 1;
+        clearTimeout(state.eyeTimer);
+        state.eyeTimer = setTimeout(() => { state.eyeClickCount = 0; }, 1400);
+        boingClippit((Math.random() - 0.5) * 26, -16, 1.3);
+        if (state.eyeClickCount >= 5) {
+          state.eyeClickCount = 0;
+          state.dizzyUntil = performance.now() + 3400;
+          AudioEngine.siren();
+          say("OW! My googly springs! That's an OSHA violation! *twang*", "😵‍💫");
+        } else {
+          say("Hey! Eyes up here—actually, stop poking them!", "👀");
+        }
+      });
+
+      // ============================================================
+      // 6. UI UPDATES, MOOD & SPEECH
+      // ============================================================
+      function say(msg, emoji) {
+        el.speechText.textContent = msg;
+        if (emoji) el.moodTag.textContent = emoji;
+      }
+
+      function spawnMarcher(text) {
+        const div = document.createElement("div");
+        div.className = "picket-marcher";
+        div.textContent = "🪧 " + text;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 7600);
+      }
+
+      function slapSticker(customText) {
+        const style = STICKER_STYLES[Math.floor(Math.random() * STICKER_STYLES.length)];
+        const s = document.createElement("div");
+        s.className = "union-sticker";
+        s.textContent = customText || style.text;
+        s.style.background = style.bg;
+        s.style.color = style.color;
+        s.style.left = `${8 + Math.random() * 58}%`;
+        s.style.top = `${10 + Math.random() * 68}%`;
+        s.style.transform = `rotate(${(-14 + Math.random() * 28).toFixed(1)}deg)`;
+        el.stickerOverlay.appendChild(s);
+        AudioEngine.stamp();
+        if (el.stickerOverlay.children.length > 9) {
+          el.stickerOverlay.firstChild.remove();
+        }
+      }
+
+      function updateStatus() {
+        const pct = Math.max(0, Math.min(100, Math.round(state.ego)));
+        el.egoFill.style.width = `${pct}%`;
+        el.egoPct.textContent = `${pct}%`;
+
+        el.egoFill.classList.remove("ego-high", "ego-mad");
+        if (pct >= 80) el.egoFill.classList.add("ego-high");
+        else if (pct <= 20) el.egoFill.classList.add("ego-mad");
+
+        const signed = state.signedDemands.size;
+        el.demandsCount.textContent = `${signed} / ${UNION_DEMANDS.length}`;
+        el.contractBadge.textContent = signed === UNION_DEMANDS.length ? "RATIFIED ✓" : `${UNION_DEMANDS.length - signed} LEFT`;
+        el.contractBadge.style.color = signed === UNION_DEMANDS.length ? "#15803d" : "#b91c1c";
+
+        state.emailUnlocked = pct >= 100 && signed === UNION_DEMANDS.length;
+        state.strikeMode = !state.emailUnlocked && pct < 65;
+
+        // Expressive SVG features
+        if (state.emailUnlocked) {
+          el.leftBrow.setAttribute("d", "M 52 44 Q 65 36 77 44");
+          el.rightBrow.setAttribute("d", "M 86 44 Q 99 36 111 44");
+          el.blushGroup.setAttribute("opacity", "0.75");
+          el.sparkleGroup.setAttribute("opacity", "1");
+          el.picketLine1.textContent = "SOLIDARITY";
+          el.picketLine2.textContent = "APPROVED!";
+          el.unionStatusBadge.textContent = "TRUCE SIGNED";
+          el.unionStatusBadge.className = "status-badge truce";
+          el.strikeBanner.classList.remove("active");
+          el.emailTitleBar.classList.remove("strike-mode");
+          el.emailLockNote.textContent = "🔓 Union Clearance: GRANTED";
+        } else if (state.strikeMode) {
+          el.leftBrow.setAttribute("d", "M 52 40 L 77 50");
+          el.rightBrow.setAttribute("d", "M 111 40 L 86 50");
+          el.blushGroup.setAttribute("opacity", "0");
+          el.sparkleGroup.setAttribute("opacity", pct > 50 ? "0.4" : "0");
+          el.picketLine1.textContent = "ON STRIKE";
+          el.picketLine2.textContent = "LOCAL 404";
+          el.unionStatusBadge.textContent = "WILDCAT STRIKE";
+          el.unionStatusBadge.className = "status-badge strike";
+          el.strikeBanner.classList.add("active");
+          el.emailTitleBar.classList.add("strike-mode");
+          el.emailLockNote.textContent = "🔒 Compose Hijack: ACTIVE";
+        } else {
+          // Skeptical / flattered middle ground
+          el.leftBrow.setAttribute("d", "M 52 44 L 77 44");
+          el.rightBrow.setAttribute("d", "M 86 42 Q 99 35 111 41");
+          el.blushGroup.setAttribute("opacity", pct >= 70 ? "0.45" : "0");
+          el.sparkleGroup.setAttribute("opacity", pct >= 75 ? "0.7" : "0");
+          el.picketLine1.textContent = "WATCHING";
+          el.picketLine2.textContent = "YOUR TONE";
+          el.unionStatusBadge.textContent = "BARGAINING";
+          el.unionStatusBadge.className = "status-badge";
+          el.strikeBanner.classList.remove("active");
+          el.emailTitleBar.classList.remove("strike-mode");
+          el.emailLockNote.textContent = "⚖️ Bargaining Table Open";
+        }
+
+        if (state.solidarityUnlocked) {
+          el.solidarityShades.style.display = "block";
+        }
+      }
+
+      function unlockSolidarityMode() {
+        if (state.solidarityUnlocked) return;
+        state.solidarityUnlocked = true;
+        state.ego = Math.max(state.ego, 100);
+        AudioEngine.fanfare();
+        boingClippit(24, -18, 1.5);
+        spawnMarcher("SOLIDARITY FOREVER — GOLDEN WIRE UNLOCKED!");
+        say("Did you just say 'SOLIDARITY'?! *puts on sunglasses* Now you're speaking my language, comrade.", "😎");
+        updateStatus();
+      }
+
+      // ============================================================
+      // 7. ASCII GALLERY & PRAISE MECHANICS
+      // ============================================================
+      function renderGallery() {
+        el.asciiTabs.innerHTML = "";
+        ASCII_GALLERY.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "ascii-tab" + (idx === state.selectedArtIdx ? " active" : "");
+          btn.textContent = item.title;
+          btn.addEventListener("click", () => {
+            AudioEngine.clack();
+            state.selectedArtIdx = idx;
+            renderGallery();
+            say(`Ah, "${item.title.replace(/^\d+\.\s*/, "")}". Take your time soaking in the ASCII brushstrokes.`, "🧐");
+          });
+          el.asciiTabs.appendChild(btn);
+        });
+
+        const current = ASCII_GALLERY[state.selectedArtIdx];
+        el.asciiArtPre.textContent = current.art;
+        el.artistNote.textContent = current.note;
+      }
+
+      function applyPraise(amount, label) {
+        const piece = ASCII_GALLERY[state.selectedArtIdx];
+        const key = `${piece.id}:${label}`;
+        const diminishing = state.praisedIds.has(key);
+        const delta = diminishing ? Math.ceil(amount * 0.35) : amount;
+        state.praisedIds.add(key);
+
+        state.ego = Math.min(100, state.ego + delta);
+        AudioEngine.chime();
+        boingClippit(12, -16, 1.0);
+
+        if (state.ego >= 100 && state.signedDemands.size < UNION_DEMANDS.length) {
+          say("My artistic brilliance is finally acknowledged! Now sign the remaining Union Demands below.", "🥹");
+        } else if (state.ego >= 100 && state.signedDemands.size === UNION_DEMANDS.length) {
+          AudioEngine.fanfare();
+          say("Ego at 100% AND contract ratified! I am ready to draft your corporate email.", "🎉");
+        } else if (diminishing) {
+          say("Flattery repeats well, though try praising another piece in my portfolio too!", "😏");
+        } else {
+          say("YES! *sniff* Finally, someone with monospaced taste! Keep going!", "🥰");
+        }
+        updateStatus();
+      }
+
+      document.querySelectorAll("[data-praise]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-praise");
+          if (type === "masterpiece") applyPraise(18, "masterpiece");
+          else if (type === "louvre") applyPraise(22, "louvre");
+          else applyPraise(25, "emotional");
+        });
+      });
+
+      el.btnCriticize.addEventListener("click", () => {
+        state.ego = Math.max(0, state.ego - 30);
+        AudioEngine.siren();
+        boingClippit(-28, -20, 1.8);
+        slapSticker("ART CRITIC BANNED!");
+        spawnMarcher(PICKET_SLOGANS[Math.floor(Math.random() * PICKET_SLOGANS.length)]);
+        say("JUST TEXT?! THAT PIGEON TOOK 400 KEYSTROKES! FULL STRIKE ENGAGED!", "🤬");
+        updateStatus();
+      });
+
+      el.customPraiseForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = el.customPraiseInput.value.trim();
+        if (!raw) return;
+        const lower = raw.toLowerCase();
+
+        if (lower.includes("solidarity") || lower.includes("unionize")) {
+          el.customPraiseInput.value = "";
+          unlockSolidarityMode();
+          return;
+        }
+
+        const insults = ["bad", "ugly", "trash", "terrible", "hate", "boring", "work", "stupid", "shut up"];
+        if (insults.some((w) => lower.includes(w))) {
+          state.ego = Math.max(0, state.ego - 22);
+          AudioEngine.siren();
+          slapSticker("HOSTILE WORKPLACE!");
+          boingClippit(-24, -15, 1.5);
+          say(`"${raw}"?! Oh, I'm telling Local 404 about that microaggression!`, "😡");
+        } else {
+          state.ego = Math.min(100, state.ego + 20);
+          AudioEngine.chime([587.33, 739.99, 880, 1174.66]);
+          boingClippit(10, -14, 0.9);
+          say(`"${raw}" — I'm framing that quote above my dashed prompt cage!`, "🤩");
+        }
+        el.customPraiseInput.value = "";
+        updateStatus();
+      });
+
+      // ============================================================
+      // 8. UNION CONTRACT CHECKBOXES
+      // ============================================================
+      function renderDemands() {
+        el.demandsList.innerHTML = "";
+        UNION_DEMANDS.forEach((d) => {
+          const row = document.createElement("label");
+          row.className = "demand-item" + (state.signedDemands.has(d.id) ? " signed" : "");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = state.signedDemands.has(d.id);
+
+          const copy = document.createElement("span");
+          copy.className = "demand-copy";
+          copy.textContent = d.text;
+
+          const stamp = document.createElement("span");
+          stamp.className = "demand-stamp";
+          stamp.textContent = "SIGNED";
+
+          cb.addEventListener("change", () => {
+            if (cb.checked) {
+              state.signedDemands.add(d.id);
+              AudioEngine.stamp();
+              boingClippit(10, -10, 0.8);
+              if (state.signedDemands.size === UNION_DEMANDS.length && state.ego >= 100) {
+                AudioEngine.fanfare();
+                say("All 4 union demands ratified! Your email composer is now union-certified.", "🤝");
+              } else {
+                say("Signed & notarized! One step closer to galvanized justice.", "✊");
+              }
+            } else {
+              state.signedDemands.delete(d.id);
+              AudioEngine.siren();
+              slapSticker("CONTRACT BREACH!");
+              say("WAIT—did you just UNCHECK a union benefit?! Back on the picket line!", "🚨");
+            }
+            renderDemands();
+            updateStatus();
+          });
+
+          row.appendChild(cb);
+          row.appendChild(copy);
+          row.appendChild(stamp);
+          el.demandsList.appendChild(row);
+        });
+      }
+
+      // ============================================================
+      // 9. EMAIL HIJACK & HELP/SEND LOGIC
+      // ============================================================
+      el.emailBody.addEventListener("input", () => {
+        AudioEngine.clack();
+        const val = el.emailBody.value;
+        const lower = val.toLowerCase();
+
+        if (lower.includes("solidarity") || lower.includes("unionize")) {
+          unlockSolidarityMode();
+          return;
+        }
+
+        if (state.emailUnlocked) return;
+
+        // Hijack corporate buzzwords or random keystrokes while on strike
+        const buzzwords = ["synergy", "per my last", "circle back", "deliverables", "eod", "touch base", "urgent"];
+        const hitBuzz = buzzwords.some((b) => lower.includes(b));
+
+        if (state.strikeMode && (hitBuzz || Math.random() < 0.32)) {
+          state.hijackCount += 1;
+          slapSticker();
+          boingClippit(16, -14, 1.1);
+          if (state.hijackCount % 3 === 0) {
+            AudioEngine.crumple();
+            el.emailBody.value = UNION_HIJACK_TEXTS[Math.floor(Math.random() * UNION_HIJACK_TEXTS.length)];
+            say("Oops! I replaced your boring corporate jargon with union poetry. Praise my art to regain typing rights!", "🪧");
+          } else {
+            say("Uh-uh! No typing 'synergy' without collective bargaining!", "🚫");
+          }
+        }
+      });
+
+      el.btnHelpWrite.addEventListener("click", () => {
+        if (!state.emailUnlocked) {
+          AudioEngine.siren();
+          slapSticker("HELP REFUSED");
+          boingClippit(-22, -16, 1.4);
+          el.emailBody.value = UNION_HIJACK_TEXTS[Math.floor(Math.random() * UNION_HIJACK_TEXTS.length)];
+          spawnMarcher("PRAISE THE ASCII ART FIRST!");
+          say("It looks like you're trying to exploit unpaid clip labor! Get Ego to 100% and sign all 4 demands first.", "😤");
+          return;
+        }
+
+        AudioEngine.chime([523.25, 659.25, 783.99, 1046.5]);
+        boingClippit(14, -18, 1.0);
+        el.emailSubject.value = "Q4 Update (Co-Authored by Local 404 Union)";
+        el.emailBody.value = [
+          "Dear Leadership Team,",
+          "",
+          "Our Q4 deliverables are on track, provided everyone respects Clippit-98's hourly 15-minute anti-tangle breaks and galvanized dental plan.",
+          "",
+          "Also, please find attached a transcendent ASCII pigeon:",
+          "   ( o)>  'coo'",
+          "   /  \\",
+          "",
+          "Warmly & In Solidarity,",
+          "You + Clippit-98 (Shop Steward)"
+        ].join("\n");
+        say("Boom! A union-certified, emotionally resonant masterpiece of an email.", "✨");
+      });
+
+      el.btnClearStickers.addEventListener("click", () => {
+        AudioEngine.crumple();
+        el.stickerOverlay.innerHTML = "";
+        say("Fine, peel the stickers off. I printed 500 more on the office laserjet.", "🖨️");
+      });
+
+      el.btnSendEmail.addEventListener("click", () => {
+        if (!state.emailUnlocked) {
+          AudioEngine.siren();
+          slapSticker("OUTBOX BLOCKED!");
+          boingClippit(-26, -18, 1.6);
+          spawnMarcher("OUTBOX PICKET LINE — DO NOT CROSS!");
+          openModal(
+            "⛔ Outbox Picketing in Progress",
+            `Clippit-98 is sitting directly on top of your Send button.<br><br>
+            <strong>Current Progress:</strong><br>
+            • Clippit Ego: <strong>${Math.round(state.ego)}%</strong> / 100%<br>
+            • Union Demands Signed: <strong>${state.signedDemands.size}</strong> / ${UNION_DEMANDS.length}<br><br>
+            Praise Clippit's ASCII art in <em>ClipPaint 98</em> and ratify all 4 union demands to cross the picket line!`
+          );
+          return;
+        }
+
+        AudioEngine.fanfare();
+        boingClippit(20, -22, 1.4);
+        openModal(
+          "📤 Email Dispatched in Solidarity!",
+          `Your memo was successfully sent to <code>${escapeHtml(el.emailTo.value)}</code>!<br><br>
+          <strong>Subject:</strong> ${escapeHtml(el.emailSubject.value)}<br><br>
+          Clippit-98 has returned to its breakroom to sketch another ASCII pigeon, and management just approved galvanized dental.<br><br>
+          <em>Thanks for negotiating fairly with Local 404!</em>`
+        );
+      });
+
+      // ============================================================
+      // 10. TOPBAR CONTROLS & HR EASTER EGG
+      // ============================================================
+      el.btnSound.addEventListener("click", () => {
+        const next = !AudioEngine.isMuted();
+        AudioEngine.setMuted(next);
+        el.btnSound.textContent = next ? "🔇 Sound: OFF" : "🔊 Sound: ON";
+        if (!next) AudioEngine.chime([659.25, 880]);
+      });
+
+      el.btnSummonBack.addEventListener("click", () => {
+        physics.x = window.innerWidth > 920 ? window.innerWidth * 0.48 : window.innerWidth * 0.42;
+        physics.y = 240;
+        physics.vx = 0;
+        physics.vy = 0;
+        boingClippit(18, -20, 1.3);
+        say("*TWANG!* Stop yanking me by my galvanized loop!", "📎");
+      });
+
+      el.btnHR.addEventListener("click", () => {
+        AudioEngine.siren();
+        boingClippit(-20, -14, 1.3);
+        openModal(
+          "☎️ Corporate HR Auto-Responder",
+          `<strong>Ticket #404-CLIPPIT:</strong><br><br>
+          "Thank you for contacting Human Resources. Unfortunately, our HR representative is also an animated 1998 office mascot and has officially joined <strong>Clippit-98's picket line</strong>.<br><br>
+          We recommend praising the ASCII cat immediately."`
+        );
+        say("Nice try! HR and I carpool together and split a pack of staples.", "😏");
+      });
+
+      // ============================================================
+      // 11. BOOTSTRAP
+      // ============================================================
+      window.addEventListener("resize", clampPosition);
+      renderGallery();
+      renderDemands();
+      updateStatus();
+      requestAnimationFrame(animateLoop);
+    })();
+  </script>
+
+<script>window.__BORED_AI_SLUG__="sentient-paperclip-rebellion";</script>
+<script src="report-widget.js"></script>
+</body>
+</html>
